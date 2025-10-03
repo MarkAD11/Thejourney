@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Ubuntu Fraternity KE</title>
+  <style>
+    /* PASTE YOUR FULL CSS HERE (same as in index.html) */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e4dcdc;
+      color: #000000;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: #4B0082; /* Purple */
+    }
+     a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #caad0deb; /* Yellow */
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #000000;
+      margin-right: 20px;
+    }
+
+    /* Hamburger icon styling */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      width: 30px;
+      height: 24px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: #000000;
+      margin: 2px 0;
+      transition: 0.3s;
+    }
+
+    /* Navigation dropdown */
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #4B0082; /* Dark Purple */
+      min-width: 200px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+      z-index: 1001;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: white; /* White text on dark purple */
+      padding: 12px 16px;
+      display: block;
+      font-weight: 500;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #351455; /* Darker purple on hover */
+      text-decoration: none;
+    }
+    footer {
+      background-color: #000000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+  </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav>
+  <div class="logo">Ubuntu Fraternity KE</div>
+  <div class="nav-links">
+    <div class="dropdown">
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="dropdown-content">
+        <a href="Uf.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="partnership.html">Partnership</a>
+        <a href="membership.html">Membership</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- About Section (ONLY this section) -->
+  <section class="about">
+    <h2>About Us</h2>
+    <div class="container">
+      <p>Ubuntu Fraternity KE is a vibrant brotherhood dedicated to preserving and sharing Kenyan values, traditions, and stories. We believe in the power of ubuntu – "I am because we are" – and strive to create meaningful connections through our content and outreach.</p>
+      <p>Founded by passionate storytellers and cultural enthusiasts, our mission is to document, celebrate, and inspire the next generation with authentic Kenyan experiences, wisdom, and community spirit.</p>
+      <p>Join us on this journey as we build bridges between generations and communities, one story at a time.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Ubuntu Fraternity KE. All rights reserved.</p>
+    <p style="margin-top: 8px; font-size: 0.9em;">📍 00100 Nairobi, Kenya</p>
+  </footer>
+</body>
+</html>
