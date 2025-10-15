@@ -11,63 +11,75 @@
 </head>
 <body>
   <!-- Navigation Bar -->
-  <nav>
-    <div class="logo">
-      <img src="images/logo&favicon.jpg" alt="Ubuntu Fraternity KE Logo">
-      Ubuntu Fraternity KE
-    </div>
-    <div class="nav-links">
-      <div class="dropdown">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="dropdown-content">
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="events.html">Events</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="partnership.html">Partnership</a>
-          <a href="membership.html">Membership</a>
-          <a href="blogs.html">Blogs</a>
-          <a href="contact.html">Contact</a>
-          <a href="privacy.html">Privacy Policy</a>
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">
+        <img src="images/logo&favicon.jpg" alt="Ubuntu Fraternity KE Logo">
+        Ubuntu Fraternity KE
+      </a>
+      
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <div class="nav__menu" id="navMenu">
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-toggle" id="dropdownToggle" aria-expanded="false">
+            Menu
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+              <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+          </button>
+          <div class="nav__dropdown-menu" id="dropdownMenu">
+            <a href="index.html" class="nav__dropdown-item">Home</a>
+            <a href="about.html" class="nav__dropdown-item">About Us</a>
+            <a href="events.html" class="nav__dropdown-item">Events</a>
+            <a href="gallery.html" class="nav__dropdown-item">Gallery</a>
+            <a href="partnership.html" class="nav__dropdown-item">Partnership</a>
+            <a href="membership.html" class="nav__dropdown-item">Membership</a>
+            <a href="blogs.html" class="nav__dropdown-item">Blogs</a>
+            <a href="contact.html" class="nav__dropdown-item">Contact</a>
+            <a href="privacy.html" class="nav__dropdown-item">Privacy Policy</a>
+          </div>
         </div>
       </div>
     </div>
   </nav>
 
   <!-- Contact Section -->
-  <section class="contact">
-    <h2>Connect With Us</h2>
+  <section class="section section--large">
     <div class="container">
-      <div class="info">
-        <div>
-          <h3>Phone</h3>
-          <a href="tel:+254728518687">+254 728 518 687</a>
+      <h2 class="section__title">Connect With Us</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 class="contact-card__title">Phone</h3>
+          <a href="tel:+254728518687" class="contact-card__content">+254 728 518 687</a>
         </div>
-        <div>
-          <h3>Address</h3>
-          <p>00100 Nairobi, Kenya</p>
+        <div class="contact-card">
+          <h3 class="contact-card__title">Address</h3>
+          <p class="contact-card__content">00100 Nairobi, Kenya</p>
         </div>
-        <div>
-          <h3>Email</h3>
-          <a href="mailto:ubuntufraternityke@gmail.com">ubuntufraternityke@gmail.com</a>
+        <div class="contact-card">
+          <h3 class="contact-card__title">Email</h3>
+          <a href="mailto:ubuntufraternityke@gmail.com" class="contact-card__content">ubuntufraternityke@gmail.com</a>
         </div>
       </div>
       
       <div class="social-links">
-        <a href="https://tiktok.com/@ubuntu.fraternity" target="_blank" rel="noopener noreferrer">Follow on TikTok</a>
-        <a href="https://instagram.com/ubuntufraternity" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+        <a href="https://tiktok.com/@ubuntu.fraternity" target="_blank" rel="noopener noreferrer" class="social-link">Follow on TikTok</a>
+        <a href="https://instagram.com/ubuntufraternity" target="_blank" rel="noopener noreferrer" class="social-link">Follow on Instagram</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Ubuntu Fraternity KE. All rights reserved.</p>
-    <p style="margin-top: 8px; font-size: 0.9em;">📍 00100 Nairobi, Kenya</p>
+  <footer class="footer">
+    <div class="footer__content">
+      <p class="footer__text footer__text--highlight">&copy; 2025 Ubuntu Fraternity KE. All rights reserved.</p>
+      <p class="footer__text">📍 00100 Nairobi, Kenya</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

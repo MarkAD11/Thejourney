@@ -1,156 +1,354 @@
-// Ubuntu Fraternity KE - Main JavaScript
+// Ubuntu Fraternity KE - Enhanced JavaScript
 
-// Navigation functionality
-function showSection(sectionId) {
-  document.querySelectorAll('.section').forEach(section => {
-    section.classList.remove('active');
-  });
-  if (sectionId !== 'home') {
-    const targetSection = document.getElementById(sectionId);
-    if (targetSection) {
-      targetSection.classList.add('active');
+// DOM Elements
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+const dropdownToggle = document.getElementById('dropdownToggle');
+const dropdownMenu = document.getElementById('dropdownMenu');
+const membershipForm = document.getElementById('membershipForm');
+const paymentMethodSelect = document.getElementById('paymentMethod');
+const mpesaModal = document.getElementById('mpesaModal');
+const mpesaPinInput = document.getElementById('mpesaPin');
+
+// Navigation State
+let isNavOpen = false;
+let isDropdownOpen = false;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  initializeNavigation();
+  initializeForms();
+  initializeModals();
+  initializeAccessibility();
+});
+
+// Navigation Functions
+function initializeNavigation() {
+  if (navToggle) {
+    navToggle.addEventListener('click', toggleNavigation);
+  }
+  
+  if (dropdownToggle) {
+    dropdownToggle.addEventListener('click', toggleDropdown);
+  }
+  
+  // Close navigation when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      closeNavigation();
     }
+    
+    if (!dropdownMenu.contains(e.target) && !dropdownToggle.contains(e.target)) {
+      closeDropdown();
+    }
+  });
+  
+  // Close navigation on escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeNavigation();
+      closeDropdown();
+    }
+  });
+}
+
+function toggleNavigation() {
+  isNavOpen = !isNavOpen;
+  
+  if (isNavOpen) {
+    openNavigation();
+  } else {
+    closeNavigation();
   }
 }
 
-// Smooth scrolling for anchor links
-document.addEventListener('DOMContentLoaded', function() {
-  // Handle anchor links
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
-  anchorLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href').substring(1);
-      if (targetId === 'about') {
-        window.location.href = 'about.html';
-      }
-    });
-  });
+function openNavigation() {
+  navMenu.classList.add('show');
+  navToggle.classList.add('active');
+  navToggle.setAttribute('aria-expanded', 'true');
+  isNavOpen = true;
+}
 
-  // Initialize form handlers
-  initializeFormHandlers();
-});
+function closeNavigation() {
+  navMenu.classList.remove('show');
+  navToggle.classList.remove('active');
+  navToggle.setAttribute('aria-expanded', 'false');
+  isNavOpen = false;
+}
 
-// Form handling for membership registration
-function initializeFormHandlers() {
-  const membershipForm = document.getElementById('membershipForm');
+function toggleDropdown() {
+  isDropdownOpen = !isDropdownOpen;
+  
+  if (isDropdownOpen) {
+    openDropdown();
+  } else {
+    closeDropdown();
+  }
+}
+
+function openDropdown() {
+  dropdownMenu.classList.add('show');
+  dropdownToggle.setAttribute('aria-expanded', 'true');
+  isDropdownOpen = true;
+}
+
+function closeDropdown() {
+  dropdownMenu.classList.remove('show');
+  dropdownToggle.setAttribute('aria-expanded', 'false');
+  isDropdownOpen = false;
+}
+
+// Form Functions
+function initializeForms() {
   if (membershipForm) {
-    const paymentMethodSelect = document.getElementById('paymentMethod');
-    
-    if (paymentMethodSelect) {
-      paymentMethodSelect.addEventListener('change', function() {
-        if (this.value === 'mpesa') {
-          membershipForm.onsubmit = function(e) {
-            e.preventDefault();
-            showMpesaModal();
-          };
-        } else {
-          membershipForm.onsubmit = handleFormSubmit;
-        }
-      });
-    }
+    membershipForm.addEventListener('submit', handleFormSubmit);
+  }
+  
+  if (paymentMethodSelect) {
+    paymentMethodSelect.addEventListener('change', handlePaymentMethodChange);
+  }
+}
 
-    // Set default form handler
+function handleFormSubmit(e) {
+  e.preventDefault();
+  
+  if (!validateForm(membershipForm)) {
+    showNotification('Please fill in all required fields correctly.', 'error');
+    return;
+  }
+  
+  const paymentMethod = paymentMethodSelect.value;
+  
+  if (paymentMethod === 'mpesa') {
+    showMpesaModal();
+  } else {
+    submitForm();
+  }
+}
+
+function handlePaymentMethodChange() {
+  const paymentMethod = paymentMethodSelect.value;
+  
+  if (paymentMethod === 'mpesa') {
+    membershipForm.onsubmit = function(e) {
+      e.preventDefault();
+      showMpesaModal();
+    };
+  } else {
     membershipForm.onsubmit = handleFormSubmit;
   }
 }
 
-// Handle form submission
-function handleFormSubmit(e) {
-  e.preventDefault();
-  showSuccessMessage('Thank you for your membership registration! We will contact you soon with next steps.');
-  document.getElementById('membershipForm').reset();
+function validateForm(form) {
+  const requiredFields = form.querySelectorAll('[required]');
+  let isValid = true;
+  
+  requiredFields.forEach(field => {
+    const value = field.value.trim();
+    
+    if (!value) {
+      field.style.borderColor = '#dc3545';
+      isValid = false;
+    } else {
+      field.style.borderColor = '#ced4da';
+    }
+    
+    // Email validation
+    if (field.type === 'email' && value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(value)) {
+        field.style.borderColor = '#dc3545';
+        isValid = false;
+      }
+    }
+    
+    // Phone validation
+    if (field.type === 'tel' && value) {
+      const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+      if (!phoneRegex.test(value)) {
+        field.style.borderColor = '#dc3545';
+        isValid = false;
+      }
+    }
+  });
+  
+  return isValid;
 }
 
-// Show M-Pesa modal
+function submitForm() {
+  showNotification('Thank you for your membership registration! We will contact you soon with next steps.', 'success');
+  membershipForm.reset();
+}
+
+// Modal Functions
+function initializeModals() {
+  // M-Pesa modal event listeners
+  if (mpesaModal) {
+    // Close modal when clicking outside
+    mpesaModal.addEventListener('click', function(e) {
+      if (e.target === mpesaModal) {
+        closeMpesaModal();
+      }
+    });
+    
+    // Close modal on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && mpesaModal.classList.contains('show')) {
+        closeMpesaModal();
+      }
+    });
+  }
+}
+
 function showMpesaModal() {
-  const modal = document.getElementById('mpesaModal');
-  if (modal) {
-    modal.style.display = 'flex';
-    const pinInput = document.getElementById('mpesaPin');
-    if (pinInput) {
-      pinInput.focus();
+  if (mpesaModal) {
+    mpesaModal.classList.add('show');
+    mpesaModal.style.display = 'flex';
+    
+    if (mpesaPinInput) {
+      mpesaPinInput.focus();
     }
   }
 }
 
-// Close M-Pesa modal
 function closeMpesaModal() {
-  const modal = document.getElementById('mpesaModal');
-  if (modal) {
-    modal.style.display = 'none';
-    const pinInput = document.getElementById('mpesaPin');
-    if (pinInput) {
-      pinInput.value = '';
+  if (mpesaModal) {
+    mpesaModal.classList.remove('show');
+    mpesaModal.style.display = 'none';
+    
+    if (mpesaPinInput) {
+      mpesaPinInput.value = '';
     }
   }
 }
 
-// Submit M-Pesa PIN
 function submitMpesaPin() {
-  const pin = document.getElementById('mpesaPin').value;
+  const pin = mpesaPinInput.value;
   
   if (pin.length !== 6 || !/^\d{6}$/.test(pin)) {
-    showErrorMessage('Please enter a valid 6-digit M-Pesa PIN.');
+    showNotification('Please enter a valid 6-digit M-Pesa PIN.', 'error');
     return;
   }
   
   closeMpesaModal();
-  showSuccessMessage('✅ M-Pesa payment initiated!\nThank you for your membership registration. We will contact you soon.');
-  document.getElementById('membershipForm').reset();
+  showNotification('✅ M-Pesa payment initiated! Thank you for your membership registration. We will contact you soon.', 'success');
+  membershipForm.reset();
 }
 
-// Utility functions for notifications
-function showSuccessMessage(message) {
-  showNotification(message, 'success');
-}
-
-function showErrorMessage(message) {
-  showNotification(message, 'error');
-}
-
-function showNotification(message, type) {
+// Notification System
+function showNotification(message, type = 'info') {
   // Remove existing notifications
   const existingNotification = document.querySelector('.notification');
   if (existingNotification) {
     existingNotification.remove();
   }
-
+  
   // Create notification element
   const notification = document.createElement('div');
-  notification.className = `notification notification-${type}`;
+  notification.className = `notification notification--${type}`;
   notification.innerHTML = `
-    <div class="notification-content">
-      <span class="notification-message">${message}</span>
-      <button class="notification-close" onclick="this.parentElement.parentElement.remove()">×</button>
+    <div class="notification__content">
+      <span class="notification__message">${message}</span>
+      <button class="notification__close" onclick="this.parentElement.parentElement.remove()" aria-label="Close notification">×</button>
     </div>
   `;
-
+  
   // Add styles
+  const colors = {
+    success: '#28a745',
+    error: '#dc3545',
+    warning: '#ffc107',
+    info: '#17a2b8'
+  };
+  
   notification.style.cssText = `
     position: fixed;
     top: 20px;
     right: 20px;
-    background-color: ${type === 'success' ? '#4CAF50' : '#f44336'};
+    background-color: ${colors[type] || colors.info};
     color: white;
-    padding: 15px 20px;
+    padding: 16px 20px;
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     z-index: 10000;
     max-width: 400px;
     animation: slideInRight 0.3s ease;
+    font-family: var(--font-family-primary);
   `;
-
+  
   // Add to page
   document.body.appendChild(notification);
-
+  
   // Auto remove after 5 seconds
   setTimeout(() => {
     if (notification.parentElement) {
-      notification.remove();
+      notification.style.animation = 'slideOutRight 0.3s ease';
+      setTimeout(() => notification.remove(), 300);
     }
   }, 5000);
 }
+
+// Accessibility Functions
+function initializeAccessibility() {
+  // Add keyboard navigation for dropdown
+  if (dropdownToggle) {
+    dropdownToggle.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDropdown();
+      }
+    });
+  }
+  
+  // Add keyboard navigation for mobile menu
+  if (navToggle) {
+    navToggle.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleNavigation();
+      }
+    });
+  }
+  
+  // Add focus management for modals
+  if (mpesaModal) {
+    mpesaModal.addEventListener('keydown', function(e) {
+      if (e.key === 'Tab') {
+        const focusableElements = mpesaModal.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            lastElement.focus();
+            e.preventDefault();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            firstElement.focus();
+            e.preventDefault();
+          }
+        }
+      }
+    });
+  }
+}
+
+// Smooth scrolling for anchor links
+document.addEventListener('click', function(e) {
+  if (e.target.matches('a[href^="#"]')) {
+    e.preventDefault();
+    const targetId = e.target.getAttribute('href').substring(1);
+    const targetElement = document.getElementById(targetId);
+    
+    if (targetElement) {
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }
+});
 
 // Add CSS for notifications
 const notificationStyles = document.createElement('style');
@@ -165,14 +363,25 @@ notificationStyles.textContent = `
       opacity: 1;
     }
   }
-
-  .notification-content {
+  
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  
+  .notification__content {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-
-  .notification-close {
+  
+  .notification__close {
     background: none;
     border: none;
     color: white;
@@ -185,55 +394,52 @@ notificationStyles.textContent = `
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
   }
-
-  .notification-close:hover {
-    opacity: 0.8;
+  
+  .notification__close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
   }
 `;
 document.head.appendChild(notificationStyles);
 
-// Close modal when clicking outside
-document.addEventListener('click', function(e) {
-  const modal = document.getElementById('mpesaModal');
-  if (modal && e.target === modal) {
-    closeMpesaModal();
-  }
-});
-
-// Close modal with Escape key
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    closeMpesaModal();
-  }
-});
-
-// Form validation
-function validateForm(form) {
-  const requiredFields = form.querySelectorAll('[required]');
-  let isValid = true;
-
-  requiredFields.forEach(field => {
-    if (!field.value.trim()) {
-      field.style.borderColor = '#f44336';
-      isValid = false;
-    } else {
-      field.style.borderColor = '#ddd';
-    }
-  });
-
-  return isValid;
+// Utility Functions
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
 }
 
-// Add form validation to membership form
-document.addEventListener('DOMContentLoaded', function() {
-  const membershipForm = document.getElementById('membershipForm');
-  if (membershipForm) {
-    membershipForm.addEventListener('submit', function(e) {
-      if (!validateForm(this)) {
-        e.preventDefault();
-        showErrorMessage('Please fill in all required fields.');
-      }
-    });
+// Handle window resize
+window.addEventListener('resize', debounce(function() {
+  if (window.innerWidth > 768) {
+    closeNavigation();
+    closeDropdown();
   }
-});
+}, 250));
+
+// Add loading states
+function addLoadingState(element) {
+  element.disabled = true;
+  element.style.opacity = '0.6';
+  element.style.cursor = 'not-allowed';
+}
+
+function removeLoadingState(element) {
+  element.disabled = false;
+  element.style.opacity = '1';
+  element.style.cursor = 'pointer';
+}
+
+// Export functions for global access
+window.showMpesaModal = showMpesaModal;
+window.closeMpesaModal = closeMpesaModal;
+window.submitMpesaPin = submitMpesaPin;
+window.showNotification = showNotification;

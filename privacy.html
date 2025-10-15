@@ -11,38 +11,50 @@
 </head>
 <body>
   <!-- Navigation Bar -->
-  <nav>
-    <div class="logo">
-      <img src="images/logo&favicon.jpg" alt="Ubuntu Fraternity KE Logo">
-      Ubuntu Fraternity KE
-    </div>
-    <div class="nav-links">
-      <div class="dropdown">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="dropdown-content">
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="events.html">Events</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="partnership.html">Partnership</a>
-          <a href="membership.html">Membership</a>
-          <a href="blogs.html">Blogs</a>
-          <a href="contact.html">Contact</a>
-          <a href="privacy.html">Privacy Policy</a>
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">
+        <img src="images/logo&favicon.jpg" alt="Ubuntu Fraternity KE Logo">
+        Ubuntu Fraternity KE
+      </a>
+      
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <div class="nav__menu" id="navMenu">
+        <div class="nav__dropdown">
+          <button class="nav__dropdown-toggle" id="dropdownToggle" aria-expanded="false">
+            Menu
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+              <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+          </button>
+          <div class="nav__dropdown-menu" id="dropdownMenu">
+            <a href="index.html" class="nav__dropdown-item">Home</a>
+            <a href="about.html" class="nav__dropdown-item">About Us</a>
+            <a href="events.html" class="nav__dropdown-item">Events</a>
+            <a href="gallery.html" class="nav__dropdown-item">Gallery</a>
+            <a href="partnership.html" class="nav__dropdown-item">Partnership</a>
+            <a href="membership.html" class="nav__dropdown-item">Membership</a>
+            <a href="blogs.html" class="nav__dropdown-item">Blogs</a>
+            <a href="contact.html" class="nav__dropdown-item">Contact</a>
+            <a href="privacy.html" class="nav__dropdown-item">Privacy Policy</a>
+          </div>
         </div>
       </div>
     </div>
   </nav>
 
   <!-- Privacy Policy Section -->
-  <section class="privacy-policy">
-    <h2>Privacy Policy</h2>
-    <div class="container">
-      <p><strong>Last updated:</strong> January 2025</p>
+  <section class="section section--large">
+    <div class="privacy-content">
+      <h2>Privacy Policy</h2>
+      <p style="text-align: center; font-size: var(--text-lg); color: var(--text-secondary); margin-bottom: var(--space-8);">
+        <strong>Last updated:</strong> January 2025
+      </p>
       
       <h3>1. Introduction</h3>
       <p>Ubuntu Fraternity KE ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or register for membership.</p>
@@ -89,9 +101,11 @@
   </section>
 
   <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Ubuntu Fraternity KE. All rights reserved.</p>
-    <p style="margin-top: 8px; font-size: 0.9em;">📍 00100 Nairobi, Kenya</p>
+  <footer class="footer">
+    <div class="footer__content">
+      <p class="footer__text footer__text--highlight">&copy; 2025 Ubuntu Fraternity KE. All rights reserved.</p>
+      <p class="footer__text">📍 00100 Nairobi, Kenya</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
