@@ -392,9 +392,8 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(75, 0, 130, 0.85), rgba(255, 215, 0, 0.4));
+  background: linear-gradient(135deg, rgba(75, 0, 130, 0.9), rgba(255, 215, 0, 0.2));
   z-index: 1;
-  animation: float 6s ease-in-out infinite;
 }
 
 .hero::after {
@@ -404,7 +403,7 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 2;
 }
 
@@ -543,94 +542,88 @@ a:hover {
   margin-top: var(--space-12);
 }
 
-/* Committee Grid */
-.committee-grid {
+/* Homepage Grid Layout */
+.homepage-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-8);
-  margin-top: var(--space-12);
+  align-items: start;
 }
 
-.committee-card {
+@media (max-width: 768px) {
+  .homepage-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* Committee Grid Compact */
+.committee-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.committee-card-compact {
   background: var(--white);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-8);
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  transition: all var(--transition-normal);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   border: 1px solid var(--gray-200);
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.committee-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-purple), var(--accent-yellow));
-}
-
-.committee-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-2xl);
-  border-color: var(--primary-purple);
+.committee-card-compact:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .committee-avatar {
-  font-size: var(--text-6xl);
-  margin-bottom: var(--space-4);
-  display: block;
+  font-size: var(--text-3xl);
+  flex-shrink: 0;
 }
 
 .committee-name {
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   font-weight: var(--font-bold);
   color: var(--primary-purple);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   font-family: var(--font-display);
 }
 
 .committee-role {
-  font-size: var(--text-lg);
-  color: var(--text-secondary);
-  margin-bottom: var(--space-4);
-  font-weight: var(--font-medium);
-}
-
-.committee-details {
-  text-align: left;
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--gray-200);
-  animation: slideDown 0.3s ease;
-}
-
-.committee-details p {
-  font-size: var(--text-base);
-  color: var(--text-secondary);
-  margin-bottom: var(--space-4);
-  line-height: var(--leading-relaxed);
-}
-
-.committee-contact {
   font-size: var(--text-sm);
-  color: var(--primary-purple);
+  color: var(--text-secondary);
   font-weight: var(--font-medium);
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Gallery Grid Compact */
+.gallery-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.gallery-item-compact {
+  background: var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  border: 2px dashed var(--gray-300);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item-compact:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-purple);
 }
 
 .gallery-item {

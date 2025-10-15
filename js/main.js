@@ -564,67 +564,19 @@ function removeLoadingState(element) {
   element.style.cursor = 'pointer';
 }
 
-// Member Counter Animation
+// Member Counter - Simple display (no animation)
 function initializeMemberCounter() {
   const memberCountElement = document.getElementById('memberCount');
   if (!memberCountElement) return;
   
   const targetCount = parseInt(memberCountElement.getAttribute('data-count')) || 0;
-  const duration = 2000; // 2 seconds
-  const increment = targetCount / (duration / 16); // 60fps
-  let currentCount = 0;
-  
-  const counter = setInterval(() => {
-    currentCount += increment;
-    if (currentCount >= targetCount) {
-      currentCount = targetCount;
-      clearInterval(counter);
-    }
-    memberCountElement.textContent = Math.floor(currentCount);
-  }, 16);
+  memberCountElement.textContent = targetCount;
 }
 
-// Committee Cards Interaction
+// Committee Cards - Simple hover effects only
 function initializeCommitteeCards() {
-  const committeeCards = document.querySelectorAll('.committee-card');
-  
-  committeeCards.forEach(card => {
-    card.addEventListener('click', function() {
-      const details = this.querySelector('.committee-details');
-      const isExpanded = details.style.display !== 'none';
-      
-      // Close all other cards
-      committeeCards.forEach(otherCard => {
-        if (otherCard !== this) {
-          const otherDetails = otherCard.querySelector('.committee-details');
-          otherDetails.style.display = 'none';
-          otherCard.classList.remove('expanded');
-        }
-      });
-      
-      // Toggle current card
-      if (isExpanded) {
-        details.style.display = 'none';
-        this.classList.remove('expanded');
-      } else {
-        details.style.display = 'block';
-        this.classList.add('expanded');
-      }
-    });
-    
-    // Add keyboard accessibility
-    card.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        this.click();
-      }
-    });
-    
-    // Make cards focusable
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-expanded', 'false');
-  });
+  // No complex interactions needed for compact cards
+  // Cards are now simple display elements with basic hover effects
 }
 
 // Export functions for global access

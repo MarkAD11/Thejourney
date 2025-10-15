@@ -53,146 +53,124 @@
   <section class="hero">
     <div class="hero__content">
       <h1 class="hero__title">Welcome to Ubuntu Fraternity KE</h1>
-      <p class="hero__subtitle">Celebrating brotherhood, culture, and community through authentic Kenyan storytelling and shared experiences.</p>
+      <p class="hero__subtitle">Celebrating community, fun activities, and charitable giving through authentic Kenyan storytelling and shared experiences.</p>
       <a href="#about" class="hero__cta">Join Our Brotherhood</a>
     </div>
   </section>
 
-  <!-- About Summary Section -->
+  <!-- About & Member Tracker Section -->
   <section id="about" class="section section--compact">
     <div class="container">
-      <div class="card" style="max-width: 800px; margin: 0 auto; text-align: center;">
-        <h2 style="font-size: var(--text-4xl); color: var(--primary-purple); margin-bottom: var(--space-6); font-family: var(--font-display);">
-          About Our Brotherhood
-        </h2>
-        <p style="font-size: var(--text-xl); color: var(--text-secondary); margin-bottom: var(--space-8); line-height: var(--leading-relaxed);">
-          Ubuntu Fraternity KE is a vibrant brotherhood dedicated to preserving and sharing Kenyan values, traditions, and stories. 
-          We believe in the power of ubuntu – "I am because we are" – and strive to create meaningful connections through our content and outreach.
-        </p>
-        <a href="about.html" class="hero__cta" style="display: inline-block; text-decoration: none;">Read More About Us</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Member Tracker Section -->
-  <section class="section section--compact" style="background: linear-gradient(135deg, var(--primary-purple-muted), var(--accent-yellow-muted));">
-    <div class="container">
-      <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center; background: var(--white);">
-        <h3 style="font-size: var(--text-3xl); color: var(--primary-purple); margin-bottom: var(--space-6); font-family: var(--font-display);">
-          Our Growing Community
-        </h3>
-        <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-bottom: var(--space-6);">
-          <div style="font-size: var(--text-6xl); font-weight: var(--font-black); color: var(--primary-purple); font-family: var(--font-display);" 
-               id="memberCount" data-count="128">0</div>
-          <div style="text-align: left;">
-            <div style="font-size: var(--text-xl); font-weight: var(--font-bold); color: var(--text-primary);">Active Members</div>
-            <div style="font-size: var(--text-sm); color: var(--text-muted);">and growing daily</div>
-          </div>
+      <div class="homepage-grid">
+        <div class="card">
+          <h2 style="font-size: var(--text-3xl); color: var(--primary-purple); margin-bottom: var(--space-4); font-family: var(--font-display);">
+            About Our Club
+          </h2>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); margin-bottom: var(--space-6); line-height: var(--leading-relaxed);">
+            Ubuntu Fraternity KE is a vibrant club dedicated to fun activities, charitable giving, and community building. 
+            We believe in the power of ubuntu – "I am because we are" – and strive to create meaningful connections.
+          </p>
+          <a href="about.html" class="btn btn--primary">Read More About Us</a>
         </div>
-        <p style="font-size: var(--text-lg); color: var(--text-secondary);">
-          Join our community of passionate brothers committed to preserving Kenyan culture and building stronger communities.
-        </p>
+        
+        <div class="card" style="background: linear-gradient(135deg, var(--primary-purple-muted), var(--accent-yellow-muted));">
+          <h3 style="font-size: var(--text-2xl); color: var(--primary-purple); margin-bottom: var(--space-4); font-family: var(--font-display);">
+            Our Community
+          </h3>
+          <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4);">
+            <div style="font-size: var(--text-4xl); font-weight: var(--font-black); color: var(--primary-purple); font-family: var(--font-display);" 
+                 id="memberCount" data-count="128">0</div>
+            <div>
+              <div style="font-size: var(--text-lg); font-weight: var(--font-bold); color: var(--text-primary);">Active Members</div>
+              <div style="font-size: var(--text-sm); color: var(--text-muted);">and growing daily</div>
+            </div>
+          </div>
+          <p style="font-size: var(--text-base); color: var(--text-secondary);">
+            Join our community of passionate members committed to fun activities and charitable giving.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Committee Members Section -->
+  <!-- Committee & Gallery Section -->
   <section class="section section--compact">
     <div class="container">
-      <h2 class="section__title">Meet Our Leadership</h2>
-      <div class="committee-grid">
-        <div class="committee-card" data-member="1">
-          <div class="committee-avatar">👨‍💼</div>
-          <h3 class="committee-name">John Mwangi</h3>
-          <p class="committee-role">Chairman</p>
-          <div class="committee-details" style="display: none;">
-            <p>Visionary leader with 10+ years in community development. Passionate about preserving Kenyan traditions and mentoring young leaders.</p>
-            <div class="committee-contact">
-              <span>📧 john.mwangi@ubuntufraternity.ke</span>
+      <div class="homepage-grid">
+        <div>
+          <h2 class="section__title">Meet Our Leadership</h2>
+          <div class="committee-grid-compact">
+            <div class="committee-card-compact">
+              <div class="committee-avatar">👨‍💼</div>
+              <div>
+                <h4 class="committee-name">John Mwangi</h4>
+                <p class="committee-role">Chairman</p>
+              </div>
             </div>
+            
+            <div class="committee-card-compact">
+              <div class="committee-avatar">👨‍🎓</div>
+              <div>
+                <h4 class="committee-name">Peter Kiprop</h4>
+                <p class="committee-role">Vice Chairman</p>
+              </div>
+            </div>
+            
+            <div class="committee-card-compact">
+              <div class="committee-avatar">👨‍💻</div>
+              <div>
+                <h4 class="committee-name">David Kimani</h4>
+                <p class="committee-role">Secretary</p>
+              </div>
+            </div>
+            
+            <div class="committee-card-compact">
+              <div class="committee-avatar">👨‍💼</div>
+              <div>
+                <h4 class="committee-name">Michael Otieno</h4>
+                <p class="committee-role">Treasurer</p>
+              </div>
+            </div>
+            
+            <div class="committee-card-compact">
+              <div class="committee-avatar">👨‍🎨</div>
+              <div>
+                <h4 class="committee-name">James Waweru</h4>
+                <p class="committee-role">Cultural Director</p>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: var(--space-6);">
+            <a href="about.html#team" class="btn btn--secondary">View Full Team</a>
           </div>
         </div>
         
-        <div class="committee-card" data-member="2">
-          <div class="committee-avatar">👨‍🎓</div>
-          <h3 class="committee-name">Peter Kiprop</h3>
-          <p class="committee-role">Vice Chairman</p>
-          <div class="committee-details" style="display: none;">
-            <p>Education advocate and cultural preservationist. Leads our mentorship programs and community outreach initiatives.</p>
-            <div class="committee-contact">
-              <span>📧 peter.kiprop@ubuntufraternity.ke</span>
+        <div>
+          <h2 class="section__title">Our Community in Action</h2>
+          <div class="gallery-grid-compact">
+            <div class="gallery-item-compact">
+              <span>Image 1</span>
+            </div>
+            <div class="gallery-item-compact">
+              <span>Image 2</span>
+            </div>
+            <div class="gallery-item-compact">
+              <span>Image 3</span>
+            </div>
+            <div class="gallery-item-compact">
+              <span>Image 4</span>
+            </div>
+            <div class="gallery-item-compact">
+              <span>Image 5</span>
+            </div>
+            <div class="gallery-item-compact">
+              <span>Image 6</span>
             </div>
           </div>
-        </div>
-        
-        <div class="committee-card" data-member="3">
-          <div class="committee-avatar">👨‍💻</div>
-          <h3 class="committee-name">David Kimani</h3>
-          <p class="committee-role">Secretary</p>
-          <div class="committee-details" style="display: none;">
-            <p>Tech-savvy organizer who keeps our community connected. Manages communications and digital presence.</p>
-            <div class="committee-contact">
-              <span>📧 david.kimani@ubuntufraternity.ke</span>
-            </div>
+          <div style="text-align: center; margin-top: var(--space-6);">
+            <a href="gallery.html" class="btn btn--secondary">View Full Gallery</a>
           </div>
         </div>
-        
-        <div class="committee-card" data-member="4">
-          <div class="committee-avatar">👨‍💼</div>
-          <h3 class="committee-name">Michael Otieno</h3>
-          <p class="committee-role">Treasurer</p>
-          <div class="committee-details" style="display: none;">
-            <p>Financial steward ensuring our resources support community growth. Experienced in non-profit management.</p>
-            <div class="committee-contact">
-              <span>📧 michael.otieno@ubuntufraternity.ke</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="committee-card" data-member="5">
-          <div class="committee-avatar">👨‍🎨</div>
-          <h3 class="committee-name">James Waweru</h3>
-          <p class="committee-role">Cultural Director</p>
-          <div class="committee-details" style="display: none;">
-            <p>Creative force behind our cultural events and storytelling initiatives. Preserves and shares authentic Kenyan narratives.</p>
-            <div class="committee-contact">
-              <span>📧 james.waweru@ubuntufraternity.ke</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery Preview Section -->
-  <section class="section section--compact" style="background: var(--gray-50);">
-    <div class="container">
-      <h2 class="section__title">Our Community in Action</h2>
-      <p style="text-align: center; font-size: var(--text-lg); color: var(--text-secondary); margin-bottom: var(--space-12); max-width: 600px; margin-left: auto; margin-right: auto;">
-        Experience the vibrant moments that define our brotherhood through these glimpses into our community life.
-      </p>
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <span>Image 1</span>
-        </div>
-        <div class="gallery-item">
-          <span>Image 2</span>
-        </div>
-        <div class="gallery-item">
-          <span>Image 3</span>
-        </div>
-        <div class="gallery-item">
-          <span>Image 4</span>
-        </div>
-        <div class="gallery-item">
-          <span>Image 5</span>
-        </div>
-        <div class="gallery-item">
-          <span>Image 6</span>
-        </div>
-      </div>
-      <div style="text-align: center; margin-top: var(--space-8);">
-        <a href="gallery.html" class="hero__cta" style="display: inline-block; text-decoration: none;">View Full Gallery</a>
       </div>
     </div>
   </section>
@@ -200,19 +178,19 @@
   <!-- Call to Action Section -->
   <section class="section section--compact" style="background: linear-gradient(135deg, var(--primary-purple), var(--primary-purple-dark)); color: var(--white);">
     <div class="container">
-      <div style="text-align: center; max-width: 800px; margin: 0 auto;">
-        <h2 style="font-size: var(--text-5xl); margin-bottom: var(--space-6); font-family: var(--font-display);">
-          Ready to Join Our Brotherhood?
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-4); font-family: var(--font-display);">
+          Ready to Join Our Club?
         </h2>
-        <p style="font-size: var(--text-xl); margin-bottom: var(--space-8); opacity: 0.95;">
-          Become part of a community that celebrates authentic Kenyan values, builds lasting connections, 
+        <p style="font-size: var(--text-lg); margin-bottom: var(--space-6); opacity: 0.95;">
+          Become part of a community that enjoys fun activities, gives back through charity, 
           and creates meaningful impact in our society.
         </p>
-        <div style="display: flex; gap: var(--space-6); justify-content: center; flex-wrap: wrap;">
-          <a href="membership.html" class="hero__cta" style="background: var(--white); color: var(--primary-purple); text-decoration: none;">
+        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+          <a href="membership.html" class="btn" style="background: var(--white); color: var(--primary-purple); text-decoration: none;">
             Become a Member
           </a>
-          <a href="contact.html" class="hero__cta" style="background: transparent; border: 2px solid var(--white); color: var(--white); text-decoration: none;">
+          <a href="contact.html" class="btn" style="background: transparent; border: 2px solid var(--white); color: var(--white); text-decoration: none;">
             Get in Touch
           </a>
         </div>
