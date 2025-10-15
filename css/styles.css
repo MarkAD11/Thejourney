@@ -392,9 +392,15 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(75, 0, 130, 0.9), rgba(255, 215, 0, 0.2));
+  background: linear-gradient(
+    135deg,
+    rgba(186, 160, 255, 0.85),
+    rgba(255, 224, 130, 0.35)
+  );
   z-index: 1;
+  pointer-events: none;
 }
+
 
 .hero::after {
   content: '';
@@ -403,9 +409,11 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.1);
   z-index: 2;
+  pointer-events: none;
 }
+
 
 .hero__content {
   position: relative;
@@ -1442,7 +1450,6 @@ a:focus {
   outline-offset: 2px;
 }
 
-/* High Contrast Mode Support */
 @media (prefers-contrast: high) {
   :root {
     --text-primary: #000000;
@@ -1451,11 +1458,65 @@ a:focus {
   }
 }
 
-/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Softer / calmer override for the "Ready to Join Our Club?" section
+   Paste this at the end of css/styles.css to replace the previous override. */
+
+/* Slightly pastel lavender → cream gradient, lower contrast text, reduced shadow */
+section.section.section--compact[style*="primary-purple"] {
+  background: linear-gradient(135deg, #F6F4FF 0%, #FFF9F2 100%) !important; /* soft lavender -> warm cream */
+  color: #35323f !important; /* soft deep-gray (easy on the eyes) */
+  padding: 28px 18px !important; /* slightly less vertical space */
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(16,10,40,0.04); /* lighter shadow */
+  border: 1px solid rgba(88, 66, 130, 0.06);
+}
+
+/* Keep content centered but not too wide */
+section.section.section--compact[style*="primary-purple"] .container {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* Buttons: calm, mostly neutral background with subtle purple text accent */
+section.section.section--compact[style*="primary-purple"] .btn {
+  background: #ffffff !important;
+  color: #5a3d97 !important; /* muted purple for labels */
+  border: 1px solid rgba(90,61,151,0.08) !important;
+  padding: 10px 16px !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: transform 140ms ease, box-shadow 140ms ease !important;
+}
+
+/* Secondary / outlined style (was transparent) */
+section.section.section--compact[style*="primary-purple"] .btn[style*="background: transparent"] {
+  border-color: rgba(90,61,151,0.08) !important;
+  color: #4b3a84 !important;
+  background: rgba(255,255,255,0.6) !important;
+}
+
+/* Tone down animations and transitions inside this section */
+section.section.section--compact[style*="primary-purple"] * {
+  animation: none !important;
+  transition-duration: 180ms !important;
+}
+
+/* Mobile tweaks - keep it compact and readable on small screens */
+@media (max-width: 768px) {
+  section.section.section--compact[style*="primary-purple"] {
+    padding: 20px 14px !important;
+  }
+  section.section.section--compact[style*="primary-purple"] .btn {
+    width: 100% !important;
+    padding: 12px 14px !important;
   }
 }
