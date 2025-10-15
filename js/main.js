@@ -1,4 +1,4 @@
-// Ubuntu Fraternity KE - Enhanced JavaScript
+// Ubuntu Fraternity KE - Enhanced JavaScript with Animations
 
 // DOM Elements
 const navToggle = document.getElementById('navToggle');
@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', function() {
   initializeForms();
   initializeModals();
   initializeAccessibility();
+  initializeAnimations();
+  initializeQuickContact();
 });
 
 // Navigation Functions
@@ -180,6 +182,18 @@ function submitForm() {
   membershipForm.reset();
 }
 
+// Quick Contact Form
+function initializeQuickContact() {
+  const quickContactForm = document.querySelector('form');
+  if (quickContactForm && quickContactForm.querySelector('#quickName')) {
+    quickContactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Thank you for your message! We\'ll get back to you soon.', 'success');
+      quickContactForm.reset();
+    });
+  }
+}
+
 // Modal Functions
 function initializeModals() {
   // M-Pesa modal event listeners
@@ -235,6 +249,80 @@ function submitMpesaPin() {
   membershipForm.reset();
 }
 
+// Animation Functions
+function initializeAnimations() {
+  // Add click animations to all buttons
+  const buttons = document.querySelectorAll('button, .form-button, .hero__cta, .blog-card__link, .social-link');
+  
+  buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      // Add ripple effect
+      const ripple = document.createElement('span');
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+      
+      ripple.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        left: ${x}px;
+        top: ${y}px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+        pointer-events: none;
+      `;
+      
+      this.style.position = 'relative';
+      this.style.overflow = 'hidden';
+      this.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    });
+  });
+  
+  // Add hover effects to cards
+  const cards = document.querySelectorAll('.card, .blog-card, .contact-card, .gallery-item');
+  
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-8px) scale(1.02)';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0) scale(1)';
+    });
+  });
+  
+  // Add scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+  
+  const animatedElements = document.querySelectorAll('.card, .blog-card, .contact-card, .gallery-item');
+  animatedElements.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+}
+
 // Notification System
 function showNotification(message, type = 'info') {
   // Remove existing notifications
@@ -268,12 +356,13 @@ function showNotification(message, type = 'info') {
     background-color: ${colors[type] || colors.info};
     color: white;
     padding: 16px 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     z-index: 10000;
     max-width: 400px;
     animation: slideInRight 0.3s ease;
-    font-family: var(--font-family-primary);
+    font-family: var(--font-body);
+    font-weight: 500;
   `;
   
   // Add to page
@@ -350,9 +439,16 @@ document.addEventListener('click', function(e) {
   }
 });
 
-// Add CSS for notifications
-const notificationStyles = document.createElement('style');
-notificationStyles.textContent = `
+// Add CSS for animations
+const animationStyles = document.createElement('style');
+animationStyles.textContent = `
+  @keyframes ripple {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+  
   @keyframes slideInRight {
     from {
       transform: translateX(100%);
@@ -389,8 +485,8 @@ notificationStyles.textContent = `
     cursor: pointer;
     margin-left: 15px;
     padding: 0;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -401,8 +497,36 @@ notificationStyles.textContent = `
   .notification__close:hover {
     background-color: rgba(255, 255, 255, 0.2);
   }
+  
+  /* Enhanced button animations */
+  .form-button, .hero__cta, .blog-card__link, .social-link {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .form-button:active, .hero__cta:active, .blog-card__link:active, .social-link:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  
+  /* Gallery item hover effects */
+  .gallery-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .gallery-item:hover {
+    transform: translateY(-12px) scale(1.02);
+  }
+  
+  /* Card hover effects */
+  .card, .blog-card, .contact-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card:hover, .blog-card:hover, .contact-card:hover {
+    transform: translateY(-8px) scale(1.01);
+  }
 `;
-document.head.appendChild(notificationStyles);
+document.head.appendChild(animationStyles);
 
 // Utility Functions
 function debounce(func, wait) {
